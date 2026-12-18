@@ -12,691 +12,108 @@
   <title>Estoque EPS - Controle de Peças de Isopor</title>
   <style>
     :root {
-      --bg: #f4f6f8;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #0f4c81;
-      --primary-hover: #0a365c;
-      --primary-soft: #e6f0f9;
-      --primary-text: #0a365c;
-      --success: #059669;
-      --success-hover: #047857;
-      --success-soft: #d1fae5;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --radius: 14px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.16), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+      --bg: #f4f6f8; --surface: #ffffff; --surface-alt: #f8fafc; --border: #e2e8f0;
+      --border-strong: #cbd5e1; --text: #0f172a; --text-muted: #64748b; --primary: #0f4c81;
+      --primary-hover: #0a365c; --primary-soft: #e6f0f9; --primary-text: #0a365c;
+      --success: #059669; --success-hover: #047857; --success-soft: #d1fae5;
+      --warning: #d97706; --warning-soft: #fef3c7; --danger: #dc2626; --danger-soft: #fee2e2;
+      --radius: 14px; --shadow: 0 1px 3px rgba(15,23,42,.06); --shadow-lg: 0 20px 25px -5px rgba(15,23,42,.16);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.4;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Cabeçalho compacto azul petróleo */
-    header {
-      background: var(--primary);
-      color: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
-    }
-
-    .container {
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 12px;
-    }
-
-    .header-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 0.96rem;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .brand-logo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 260px;
-    }
-
-    .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 11px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-    }
-
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: #ffffff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
-    }
-
-    .tab-btn.install-btn {
-      background: #10b981;
-      border-color: #34d399;
-      color: #ffffff;
-    }
-
-    .tab-btn.install-btn:hover {
-      background: #059669;
-    }
-
-    .tab-pill {
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
-    .tab-btn.active .tab-pill {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    @media (max-width: 640px) {
-      .nav-tabs {
-        width: 100%;
-        justify-content: stretch;
-      }
-      .tab-btn {
-        flex: 1;
-        padding: 8px 6px;
-        font-size: 0.72rem;
-      }
-    }
-
-    main {
-      flex: 1;
-      padding: 14px 0 32px;
-    }
-
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .card-subtitle {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Grade de Quadrados */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .product-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-      }
-    }
-
-    @media (min-width: 960px) {
-      .product-grid {
-        grid-template-columns: repeat(5, 1fr);
-      }
-    }
-
-    .product-square {
-      background: var(--surface-alt);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 10px;
-      min-height: 144px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .product-square:hover {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(15, 76, 129, 0.12);
-    }
-
-    .product-square:active {
-      transform: scale(0.98);
-    }
-
-    .product-square.add-new {
-      background: #ffffff;
-      border-style: dashed;
-      border-color: var(--border-strong);
-      justify-content: center;
-      gap: 8px;
-      color: var(--text-muted);
-    }
-
-    .product-square.add-new:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .sq-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      font-weight: 700;
-    }
-
-    .sq-tag {
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .sq-count {
-      background: #e2e8f0;
-      color: #334155;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 800;
-    }
-
-    .sq-count.has-items {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .sq-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 13px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px 0;
-      transition: all 0.15s ease;
-    }
-
-    .product-square:hover .sq-icon {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .sq-name {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .sq-hint {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Botões */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 15px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-decoration: none;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
-
-    .btn-success { background: var(--success); color: #ffffff; }
-    .btn-success:hover:not(:disabled) { background: var(--success-hover); }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 6px rgba(15,23,42,.16); }
+    .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 12px; }
+    .header-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.96rem; white-space: nowrap; }
+    .brand-icon { width: 30px; height: 30px; border-radius: 8px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .brand-logo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nav-tabs { display: flex; align-items: center; gap: 6px; flex: 1; justify-content: flex-end; min-width: 260px; }
+    .tab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 11px; border-radius: 9px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #e2e8f0; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { background: #fff; color: var(--primary); border-color: #fff; }
+    .tab-btn.install-btn { background: #10b981; border-color: #34d399; color: #fff; }
+    .tab-pill { padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; background: rgba(255,255,255,.22); color: #fff; }
+    .tab-btn.active .tab-pill { background: var(--primary-soft); color: var(--primary); }
+    @media (max-width: 640px) { .nav-tabs { width: 100%; } .tab-btn { flex: 1; padding: 8px 6px; font-size: 0.72rem; } }
+    main { flex: 1; padding: 14px 0 32px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { font-size: 1rem; font-weight: 800; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+    @media (min-width: 960px) { .product-grid { grid-template-columns: repeat(5, 1fr); } }
+    .product-square { background: var(--surface-alt); border: 2px solid var(--border); border-radius: var(--radius); padding: 14px 10px; min-height: 144px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; cursor: pointer; }
+    .product-square:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .product-square.add-new { background: #fff; border-style: dashed; border-color: var(--border-strong); justify-content: center; gap: 8px; color: var(--text-muted); }
+    .sq-top { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; font-weight: 700; }
+    .sq-tag { color: var(--primary); text-transform: uppercase; }
+    .sq-count { background: #e2e8f0; color: #334155; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
+    .sq-count.has-items { background: var(--primary); color: #fff; }
+    .sq-icon { width: 50px; height: 50px; border-radius: 13px; background: #fff; border: 1px solid var(--border); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 4px 0; }
+    .sq-name { font-size: 0.88rem; font-weight: 800; }
+    .sq-hint { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 15px; border-radius: 10px; border: 1px solid transparent; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
     .btn-warning { background: var(--warning-soft); color: #92400e; border-color: #fcd34d; }
-    .btn-warning:hover:not(:disabled) { background: #fde68a; }
-
-    .btn-danger { background: var(--danger); color: #ffffff; }
-    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
-
-    .btn-outline { background: #ffffff; color: var(--text); border-color: var(--border-strong); }
-    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
-
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border-strong); }
     .btn-sm { padding: 7px 11px; font-size: 0.76rem; border-radius: 8px; }
-
-    /* Formulários */
     .form-group { margin-bottom: 13px; }
-
-    .form-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #334155;
-      margin-bottom: 5px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .form-control:focus {
-      background: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
-    }
-
+    .form-label { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: #334155; margin-bottom: 5px; }
+    .form-control { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-alt); font-size: 0.9rem; font-weight: 600; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 560px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-
-    .chip-btn {
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #ffffff;
-      color: #1e293b;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .chip-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-    .chip-btn.selected { background: var(--primary); border-color: var(--primary); color: #ffffff; }
-
+    .chip-btn { padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .chip-btn.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
     .quality-grid { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; }
-
-    .q-btn {
-      padding: 9px 0;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-alt);
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .q-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
-
-    .qty-box {
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .q-btn { padding: 9px 0; border-radius: 7px; border: 1px solid var(--border-strong); background: var(--surface-alt); font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .q-btn.active { background: var(--primary); color: #fff; }
+    .qty-box { background: var(--primary-soft); border: 1px solid #bfdbfe; border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .qty-controls { display: flex; align-items: center; gap: 5px; }
-
-    .qty-input {
-      width: 60px;
-      height: 36px;
-      text-align: center;
-      font-size: 0.98rem;
-      font-weight: 800;
-      border-radius: 8px;
-      border: 1px solid #93c5fd;
-      background: #ffffff;
-    }
-
-    .fixed-spec-banner {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .filter-bar {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      background: var(--surface-alt);
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
+    .qty-input { width: 60px; height: 36px; text-align: center; font-size: 0.98rem; font-weight: 800; border-radius: 8px; border: 1px solid #93c5fd; background: #fff; }
+    .fixed-spec-banner { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 9px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+    .filter-bar { display: grid; grid-template-columns: 1fr; gap: 8px; background: var(--surface-alt); padding: 10px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px; }
     @media (min-width: 768px) { .filter-bar { grid-template-columns: 2fr 1fr 1fr auto; } }
-
-    .segmented {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .seg-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .seg-btn.active { background: #ffffff; color: var(--primary); box-shadow: var(--shadow); }
-
+    .segmented { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+    .seg-btn { padding: 7px 12px; border-radius: 8px; border: none; background: transparent; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: var(--shadow); }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
-    }
-
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); }
     .kpi-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
     .kpi-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-top: 2px; }
-
     .group-cards-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 768px) { .group-cards-grid { grid-template-columns: repeat(2, 1fr); } }
-
-    .group-item-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      background: var(--surface-alt);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .group-item-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface-alt); display: flex; flex-direction: column; gap: 8px; }
     .group-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-
-    .pill-qty {
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .loc-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      padding: 3px 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
+    .pill-qty { background: var(--primary); color: #fff; font-weight: 800; font-size: 0.8rem; padding: 4px 10px; border-radius: 8px; }
+    .loc-badge { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 1px solid var(--border-strong); border-radius: 7px; padding: 3px 8px; font-size: 0.72rem; font-weight: 700; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.8rem; }
-
-    th {
-      background: var(--surface-alt);
-      padding: 9px 10px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tr:last-child td { border-bottom: none; }
-
+    th { background: var(--surface-alt); padding: 9px 10px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
     .q-pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
     .q-high { background: var(--success-soft); color: #065f46; }
     .q-mid { background: var(--warning-soft); color: #92400e; }
     .q-low { background: var(--danger-soft); color: #991b1b; }
-
-    .mono-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-weight: 700;
-      font-size: 0.74rem;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
-    .recent-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      margin-bottom: 7px;
-      font-size: 0.78rem;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      z-index: 50;
-      overflow-y: auto;
-    }
-
+    .mono-id { font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.74rem; color: var(--primary); background: var(--primary-soft); padding: 2px 6px; border-radius: 5px; }
+    .recent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); margin-bottom: 7px; font-size: 0.78rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.62); display: none; align-items: center; justify-content: center; padding: 12px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: #ffffff;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 500px;
-      padding: 18px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: none;
-      background: var(--surface-alt);
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-
-    .close-btn:hover { background: #e2e8f0; color: var(--text); }
-
-    #toast-box {
-      position: fixed;
-      bottom: 14px;
-      right: 14px;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-width: 320px;
-    }
-
-    .toast {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      border-left: 4px solid var(--success);
-    }
+    .modal-box { background: #fff; border-radius: 16px; width: 100%; max-width: 500px; padding: 18px; box-shadow: var(--shadow-lg); max-height: 92vh; overflow-y: auto; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .close-btn { width: 32px; height: 32px; border-radius: 8px; border: none; background: var(--surface-alt); font-size: 1rem; font-weight: 800; cursor: pointer; }
+    #toast-box { position: fixed; bottom: 14px; right: 14px; z-index: 60; display: flex; flex-direction: column; gap: 6px; max-width: 320px; }
+    .toast { background: #0f172a; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; border-left: 4px solid var(--success); }
     .toast.error { border-left-color: var(--danger); }
     .toast.info { border-left-color: #38bdf8; }
   </style>
 </head>
 <body>
-
   <div id="toast-box"></div>
-
-  <!-- CABEÇALHO COMPACTO AZUL PETRÓLEO (#0f4c81) -->
   <header>
     <div class="container">
       <div class="header-bar">
@@ -705,13 +122,10 @@
             <img id="brand-logo-img" class="brand-logo" src="./logo.jpg" alt="Logo Estoque EPS" onerror="handleLogoError(this)" />
             <svg id="brand-logo-fallback" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-              <line x1="12" y1="22.08" x2="12" y2="12"/>
             </svg>
           </div>
           <span>Estoque EPS</span>
         </div>
-
         <nav class="nav-tabs" aria-label="Navegação principal">
           <button type="button" class="tab-btn active" id="tab-btn-entrada" onclick="switchTab('entrada')">+ Lançar Entrada</button>
           <button type="button" class="tab-btn" id="tab-btn-estoque" onclick="switchTab('estoque')">
@@ -726,8 +140,6 @@
   </header>
 
   <main class="container">
-
-    <!-- ABA 1: + LANÇAR ENTRADA -->
     <section id="view-entrada" class="view-section active">
       <div class="card">
         <div class="card-header">
@@ -736,37 +148,21 @@
         </div>
         <div class="product-grid" id="product-grid"></div>
       </div>
-
       <div class="card">
         <div class="card-header">
-          <div>
-            <h3 class="card-title">Últimos Lançamentos</h3>
-          </div>
-          <button type="button" id="btn-undo-entry" class="btn btn-warning btn-sm" style="display:none;" onclick="undoLastBatch()">
-            Desfazer Último Lançamento
-          </button>
+          <h3 class="card-title">Últimos Lançamentos</h3>
+          <button type="button" id="btn-undo-entry" class="btn btn-warning btn-sm" style="display:none;" onclick="undoLastBatch()">Desfazer Último Lançamento</button>
         </div>
         <div id="recent-list"></div>
       </div>
     </section>
 
-    <!-- ABA 2: VER ESTOQUE -->
     <section id="view-estoque" class="view-section">
       <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Peças em Estoque</div>
-          <div class="kpi-value" id="kpi-total-pecas">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Modelos / Medidas</div>
-          <div class="kpi-value" id="kpi-total-modelos">0</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Localizações</div>
-          <div class="kpi-value" id="kpi-total-locais">0</div>
-        </div>
+        <div class="kpi-card"><div class="kpi-label">Peças em Estoque</div><div class="kpi-value" id="kpi-total-pecas">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Modelos / Medidas</div><div class="kpi-value" id="kpi-total-modelos">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Localizações</div><div class="kpi-value" id="kpi-total-locais">0</div></div>
       </div>
-
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">Ver Estoque</h2>
@@ -775,18 +171,12 @@
             <button type="button" class="seg-btn" id="mode-btn-individual" onclick="setEstoqueMode('individual')">Peças Individuais</button>
           </div>
         </div>
-
         <div class="filter-bar">
           <input type="text" id="flt-search" class="form-control" placeholder="Buscar ID, tipo, medida, localização..." oninput="renderEstoque()" />
-          <select id="flt-tipo" class="form-control" onchange="renderEstoque()">
-            <option value="">Todos os Tipos</option>
-          </select>
-          <select id="flt-local" class="form-control" onchange="renderEstoque()">
-            <option value="">Todas Localizações</option>
-          </select>
+          <select id="flt-tipo" class="form-control" onchange="renderEstoque()"><option value="">Todos os Tipos</option></select>
+          <select id="flt-local" class="form-control" onchange="renderEstoque()"><option value="">Todas Localizações</option></select>
           <button type="button" class="btn btn-outline btn-sm" onclick="clearEstoqueFilters()">Limpar</button>
         </div>
-
         <div id="agg-controls" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
           <div class="chip-row" style="margin-top:0;">
             <button type="button" class="chip-btn selected" data-agg="produto" onclick="setAggType('produto')">Por Produto + Medidas</button>
@@ -796,102 +186,62 @@
           </div>
           <span style="font-size:0.75rem; color:var(--text-muted);">Mostrando <strong id="flt-count-label">0</strong> peças</span>
         </div>
-
         <div id="estoque-container"></div>
       </div>
     </section>
 
-    <!-- ABA 3: GESTÃO & TÉCNICA -->
     <section id="view-tecnica" class="view-section">
       <div class="card">
         <div class="card-header" style="margin-bottom:0;">
-          <div>
-            <h2 class="card-title">Exportação, Vendas e Backup</h2>
-            <p class="card-subtitle">Excel (.xls), CSV para Vendas (12 colunas) e JSON</p>
-          </div>
+          <div><h2 class="card-title">Exportação, Vendas e Backup</h2></div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn btn-success" onclick="exportToExcel()">Exportar Excel (.xls)</button>
             <button type="button" class="btn btn-primary" onclick="exportVendasCSV()">CSV Vendas (12 col.)</button>
             <button type="button" class="btn btn-outline" onclick="exportJSON()">Backup JSON</button>
-            <label class="btn btn-outline" style="cursor:pointer;">
-              Restaurar JSON
-              <input type="file" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" />
-            </label>
+            <label class="btn btn-outline" style="cursor:pointer;">Restaurar JSON<input type="file" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" /></label>
             <button type="button" class="btn btn-danger btn-sm" onclick="clearAllData()">Limpar Tudo</button>
           </div>
         </div>
       </div>
-
       <div class="card">
         <div class="card-header">
-          <div>
-            <h3 class="card-title">Retirada / Baixa</h3>
-            <p class="card-subtitle">Retire por lote ou peça individual informando motivo/destino</p>
-          </div>
+          <h3 class="card-title">Retirada / Baixa</h3>
           <div class="segmented">
             <button type="button" class="seg-btn active" id="baixa-mode-lote" onclick="setBaixaMode('lote')">Baixa em Lote</button>
             <button type="button" class="seg-btn" id="baixa-mode-unit" onclick="setBaixaMode('unit')">Baixa Individual</button>
           </div>
         </div>
-
-        <div style="margin-bottom:10px;">
-          <input type="text" id="tec-search" class="form-control" placeholder="Filtrar por ID, tipo, medida ou localização..." oninput="renderTecnica()" />
-        </div>
-
+        <div style="margin-bottom:10px;"><input type="text" id="tec-search" class="form-control" placeholder="Filtrar por ID, tipo, medida ou localização..." oninput="renderTecnica()" /></div>
         <div id="baixa-container"></div>
       </div>
-
       <div class="card">
         <div class="card-header">
-          <div>
-            <h3 class="card-title">Histórico Permanente de Retiradas (<span id="hist-count">0</span>)</h3>
-          </div>
+          <h3 class="card-title">Histórico Permanente de Retiradas (<span id="hist-count">0</span>)</h3>
           <input type="text" id="hist-search" class="form-control" style="max-width:240px;" placeholder="Filtrar histórico..." oninput="renderHistorico()" />
         </div>
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Data / Hora</th>
-                <th>ID</th>
-                <th>Tipo</th>
-                <th>Medidas</th>
-                <th>Qual.</th>
-                <th>Local Anterior</th>
-                <th>Motivo / Destino</th>
-                <th style="text-align:right;">Ação</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Data / Hora</th><th>ID</th><th>Tipo</th><th>Medidas</th><th>Qual.</th><th>Local Anterior</th><th>Motivo / Destino</th><th style="text-align:right;">Ação</th></tr></thead>
             <tbody id="hist-tbody"></tbody>
           </table>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- MODAL DE LANÇAMENTO -->
   <div class="modal-backdrop" id="modal-entry">
     <div class="modal-box">
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:10px;">
           <div class="sq-icon" id="modal-entry-icon" style="width:40px; height:40px; margin:0;"></div>
-          <div>
-            <h3 id="modal-entry-title" style="font-size:1.05rem; font-weight:800;">Produto</h3>
-          </div>
+          <h3 id="modal-entry-title" style="font-size:1.05rem; font-weight:800;">Produto</h3>
         </div>
         <button type="button" class="close-btn" onclick="closeModal('modal-entry')">✕</button>
       </div>
-
       <form onsubmit="submitEntry(event)">
         <input type="hidden" id="entry-product-key" />
-
-        <div id="entry-fixed-banner" class="fixed-spec-banner" style="display:none;">
-          Dimensão fixa: <strong>1m × 50cm (100×50 cm)</strong> · Informe apenas a espessura
-        </div>
-
+        <div id="entry-fixed-banner" class="fixed-spec-banner" style="display:none;">Dimensão fixa: <strong>1m × 50cm (100×50 cm)</strong> · Informe apenas a espessura</div>
         <div id="entry-dimensions-fields"></div>
-
         <div class="form-group">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
             <label class="form-label" style="margin:0;">Qualidade (0 a 10) *</label>
@@ -899,19 +249,14 @@
           </div>
           <div class="quality-grid" id="entry-quality-grid"></div>
         </div>
-
         <div class="form-group">
           <label class="form-label" for="entry-local">Localização *</label>
-          <input type="text" id="entry-local" class="form-control" required placeholder="Ex.: Prateleira A1, Galpão, Mezanino..." />
+          <input type="text" id="entry-local" class="form-control" required placeholder="Ex.: Prateleira A1, Galpão..." />
           <div class="chip-row" id="entry-local-chips"></div>
         </div>
-
         <div class="form-group">
           <div class="qty-box">
-            <div>
-              <div style="font-size:0.76rem; font-weight:800; color:var(--primary-text); text-transform:uppercase;">Quantidade</div>
-              <div style="font-size:0.7rem; color:var(--text-muted);">Gera ID único por peça</div>
-            </div>
+            <div><div style="font-size:0.76rem; font-weight:800; color:var(--primary-text);">QUANTIDADE</div></div>
             <div class="qty-controls">
               <button type="button" class="btn btn-outline btn-sm" onclick="changeQty(-1)">−1</button>
               <input type="number" id="entry-qty" class="qty-input" min="1" max="500" value="1" required />
@@ -921,7 +266,6 @@
             </div>
           </div>
         </div>
-
         <div class="grid-2" style="margin-top:14px;">
           <button type="button" class="btn btn-outline" onclick="closeModal('modal-entry')">Cancelar</button>
           <button type="submit" class="btn btn-success">Adicionar ao Estoque</button>
@@ -930,90 +274,51 @@
     </div>
   </div>
 
-  <!-- MODAL NOVO TIPO -->
   <div class="modal-backdrop" id="modal-new-type">
     <div class="modal-box" style="max-width:400px;">
-      <div class="modal-header">
-        <h3 style="font-size:1rem; font-weight:800;">Novo Tipo de Produto</h3>
-        <button type="button" class="close-btn" onclick="closeModal('modal-new-type')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="font-size:1rem; font-weight:800;">Novo Tipo de Produto</h3><button type="button" class="close-btn" onclick="closeModal('modal-new-type')">✕</button></div>
       <form onsubmit="submitNewType(event)">
-        <div class="form-group">
-          <label class="form-label" for="new-type-name">Nome do Produto *</label>
-          <input type="text" id="new-type-name" class="form-control" required placeholder="Ex.: Cilindro, Meia Bola, Arco..." />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="new-type-mode">Formato de Medição *</label>
-          <select id="new-type-mode" class="form-control">
-            <option value="diam_alt">Diâmetro (cm) e Altura (cm)</option>
-            <option value="only_diam">Somente Diâmetro (cm)</option>
-            <option value="larg_comp_esp">Largura, Comprimento e Espessura (cm)</option>
-          </select>
-        </div>
-        <div class="grid-2">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modal-new-type')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Criar Produto</button>
-        </div>
+        <div class="form-group"><label class="form-label" for="new-type-name">Nome do Produto *</label><input type="text" id="new-type-name" class="form-control" required /></div>
+        <div class="form-group"><label class="form-label" for="new-type-mode">Formato de Medição *</label><select id="new-type-mode" class="form-control"><option value="diam_alt">Diâmetro (cm) e Altura (cm)</option><option value="only_diam">Somente Diâmetro (cm)</option><option value="larg_comp_esp">Largura, Comprimento e Espessura (cm)</option></select></div>
+        <div class="grid-2"><button type="button" class="btn btn-outline" onclick="closeModal('modal-new-type')">Cancelar</button><button type="submit" class="btn btn-primary">Criar Produto</button></div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DE RETIRADA / BAIXA -->
   <div class="modal-backdrop" id="modal-withdraw">
     <div class="modal-box" style="max-width:430px;">
-      <div class="modal-header">
-        <h3 style="font-size:1rem; font-weight:800;">Confirmar Retirada</h3>
-        <button type="button" class="close-btn" onclick="closeModal('modal-withdraw')">✕</button>
-      </div>
+      <div class="modal-header"><h3 style="font-size:1rem; font-weight:800;">Confirmar Retirada</h3><button type="button" class="close-btn" onclick="closeModal('modal-withdraw')">✕</button></div>
       <div id="withdraw-info" style="background:var(--warning-soft); border:1px solid #fcd34d; padding:10px 12px; border-radius:10px; font-size:0.8rem; margin-bottom:12px;"></div>
       <form onsubmit="confirmWithdraw(event)">
-        <div class="form-group" id="withdraw-qty-group" style="display:none;">
-          <label class="form-label" for="withdraw-qty">Quantidade a Retirar *</label>
-          <input type="number" id="withdraw-qty" class="form-control" min="1" value="1" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="withdraw-reason">Motivo / Destino *</label>
-          <input type="text" id="withdraw-reason" class="form-control" required placeholder="Ex.: Pedido #105, Corte CNC, Avaria..." />
-        </div>
-        <div class="grid-2">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modal-withdraw')">Cancelar</button>
-          <button type="submit" class="btn btn-danger">Confirmar Baixa</button>
-        </div>
+        <div class="form-group" id="withdraw-qty-group" style="display:none;"><label class="form-label" for="withdraw-qty">Quantidade a Retirar *</label><input type="number" id="withdraw-qty" class="form-control" min="1" value="1" required /></div>
+        <div class="form-group"><label class="form-label" for="withdraw-reason">Motivo / Destino *</label><input type="text" id="withdraw-reason" class="form-control" required /></div>
+        <div class="grid-2"><button type="button" class="btn btn-outline" onclick="closeModal('modal-withdraw')">Cancelar</button><button type="submit" class="btn btn-danger">Confirmar Baixa</button></div>
       </form>
     </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'estoque_eps_controle_v1';
-
-    const BOLA_MACICA_SIZES = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20];
-    const BOLA_BIPARTIDA_SIZES = [15, 20, 25, 30, 35, 40, 45, 50];
-    const PLACA_PADRAO_SIZES = [1, 1.5, 2, 3, 4, 5, 8, 10];
-
+    const BOLA_MACICA_SIZES = [1,2,3,4,5,6,7,8,10,15,20];
+    const BOLA_BIPARTIDA_SIZES = [15,20,25,30,35,40,45,50];
+    const PLACA_PADRAO_SIZES = [1,1.5,2,3,4,5,8,10];
     const BUILTIN_PRODUCTS = [
-      { key: 'tarugos', name: 'Tarugos', mode: 'diam_alt', hint: 'Diâmetro × Altura' },
-      { key: 'cone', name: 'Cone', mode: 'diam_alt', hint: 'Diâmetro × Altura' },
-      { key: 'bola_macica', name: 'Bola Maciça', mode: 'bola_macica', hint: 'Só Ø (1–20 cm)' },
-      { key: 'bola_bipartida', name: 'Bola Bipartida', mode: 'bola_bipartida', hint: 'Só Ø (15–50 cm)' },
-      { key: 'placa_padrao', name: 'Placa Padrão', mode: 'placa_padrao', hint: '1m×50cm · Só Esp.' },
-      { key: 'placa_personalizada', name: 'Placa Personalizada', mode: 'larg_comp_esp', hint: 'Larg. × Comp. × Esp.' },
-      { key: 'bloco_isopor', name: 'Bloco de isopor', mode: 'larg_comp_esp', hint: 'Larg. × Comp. × Alt.' },
-      { key: 'letra', name: 'Letra', mode: 'letra', hint: 'Tam./Ø × Alt./Esp.' },
-      { key: 'bolo_quadrado', name: 'Bolo Quadrado de Isopor', mode: 'larg_alt', hint: 'Larg./Ø × Altura' },
-      { key: 'hexagonal', name: 'Hexagonal', mode: 'diam_alt', hint: 'Diâmetro × Altura' }
+      { key:'tarugos', name:'Tarugos', mode:'diam_alt', hint:'Diâmetro × Altura' },
+      { key:'cone', name:'Cone', mode:'diam_alt', hint:'Diâmetro × Altura' },
+      { key:'bola_macica', name:'Bola Maciça', mode:'bola_macica', hint:'Só Ø (1–20 cm)' },
+      { key:'bola_bipartida', name:'Bola Bipartida', mode:'bola_bipartida', hint:'Só Ø (15–50 cm)' },
+      { key:'placa_padrao', name:'Placa Padrão', mode:'placa_padrao', hint:'1m×50cm · Só Esp.' },
+      { key:'placa_personalizada', name:'Placa Personalizada', mode:'larg_comp_esp', hint:'Larg. × Comp. × Esp.' },
+      { key:'bloco_isopor', name:'Bloco de isopor', mode:'larg_comp_esp', hint:'Larg. × Comp. × Alt.' },
+      { key:'letra', name:'Letra', mode:'letra', hint:'Tam./Ø × Alt./Esp.' },
+      { key:'bolo_quadrado', name:'Bolo Quadrado de Isopor', mode:'larg_alt', hint:'Larg./Ø × Altura' },
+      { key:'hexagonal', name:'Hexagonal', mode:'diam_alt', hint:'Diâmetro × Altura' }
     ];
 
     function handleLogoError(imgEl) {
-      if (imgEl) imgEl.style.display = 'none';
+      if (imgEl) imgEl.remove();
       const fallback = document.getElementById('brand-logo-fallback');
       if (fallback) fallback.style.display = 'block';
-      const svgIcon = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="38" fill="#0f4c81"/><path d="M96 36l52 30v60l-52 30-52-30V66l52-30z" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/><path d="M44 66l52 30 52-30M96 96v60" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/></svg>'
-      );
-      const fav = document.getElementById('favicon-link');
-      const apple = document.getElementById('apple-icon-link');
-      if (fav) fav.href = svgIcon;
-      if (apple) apple.href = svgIcon;
     }
 
     function getSeedData() {
@@ -1021,32 +326,17 @@
       return {
         customProducts: [],
         inventory: [
-          { id: 'EPS-0001', productKey: 'tarugos', tipo: 'Tarugos', variacao: '', diametro: 10, altura: 30, largura: null, comprimento: null, espessura: null, medidaResumo: 'Ø 10 cm · Alt. 30 cm', qualidade: 10, localizacao: 'Prateleira A1', createdAt: now },
-          { id: 'EPS-0002', productKey: 'tarugos', tipo: 'Tarugos', variacao: '', diametro: 10, altura: 30, largura: null, comprimento: null, espessura: null, medidaResumo: 'Ø 10 cm · Alt. 30 cm', qualidade: 9, localizacao: 'Prateleira A1', createdAt: now },
-          { id: 'EPS-0003', productKey: 'cone', tipo: 'Cone', variacao: '', diametro: 18, altura: 35, largura: null, comprimento: null, espessura: null, medidaResumo: 'Ø 18 cm · Alt. 35 cm', qualidade: 9, localizacao: 'Prateleira A2', createdAt: now },
-          { id: 'EPS-0004', productKey: 'bola_macica', tipo: 'Bola Maciça', variacao: 'Maciça', diametro: 6, altura: null, largura: null, comprimento: null, espessura: null, medidaResumo: 'Ø 6 cm', qualidade: 10, localizacao: 'Caixa B1', createdAt: now },
-          { id: 'EPS-0005', productKey: 'bola_bipartida', tipo: 'Bola Bipartida', variacao: 'Bipartida', diametro: 25, altura: null, largura: null, comprimento: null, espessura: null, medidaResumo: 'Ø 25 cm', qualidade: 9, localizacao: 'Estante B3', createdAt: now },
-          { id: 'EPS-0006', productKey: 'placa_padrao', tipo: 'Placa Padrão', variacao: 'Padrão 100×50cm', diametro: null, altura: 3, largura: 100, comprimento: 50, espessura: 3, medidaResumo: '100×50 cm · Esp. 3 cm', qualidade: 10, localizacao: 'Galpão C1', createdAt: now },
-          { id: 'EPS-0007', productKey: 'placa_personalizada', tipo: 'Placa Personalizada', variacao: 'Sob Medida', diametro: null, altura: 5, largura: 80, comprimento: 60, espessura: 5, medidaResumo: '80×60 cm · Esp. 5 cm', qualidade: 8, localizacao: 'Galpão C2', createdAt: now },
-          { id: 'EPS-0008', productKey: 'bolo_quadrado', tipo: 'Bolo Quadrado de Isopor', variacao: '', diametro: 25, altura: 10, largura: 25, comprimento: null, espessura: null, medidaResumo: 'Larg./Ø 25 cm · Alt. 10 cm', qualidade: 10, localizacao: 'Prateleira D1', createdAt: now },
-          { id: 'EPS-0009', productKey: 'hexagonal', tipo: 'Hexagonal', variacao: '', diametro: 20, altura: 12, largura: null, comprimento: null, espessura: null, medidaResumo: 'Ø 20 cm · Alt. 12 cm', qualidade: 9, localizacao: 'Prateleira D2', createdAt: now },
-          { id: 'EPS-0010', productKey: 'bloco_isopor', tipo: 'Bloco de isopor', variacao: 'Bloco', diametro: null, altura: 50, largura: 100, comprimento: 50, espessura: 50, medidaResumo: '100×50 cm · Esp. 50 cm', qualidade: 10, localizacao: 'Galpão C3', createdAt: now }
+          { id:'EPS-0001', productKey:'tarugos', tipo:'Tarugos', variacao:'', diametro:10, altura:30, largura:null, comprimento:null, espessura:null, medidaResumo:'Ø 10 cm · Alt. 30 cm', qualidade:10, localizacao:'Prateleira A1', createdAt:now },
+          { id:'EPS-0010', productKey:'bloco_isopor', tipo:'Bloco de isopor', variacao:'Bloco', diametro:null, altura:50, largura:100, comprimento:50, espessura:50, medidaResumo:'100×50 cm · Esp. 50 cm', qualidade:10, localizacao:'Galpão C3', createdAt:now }
         ],
         withdrawn: [
-          { id: 'EPS-0011', productKey: 'placa_padrao', tipo: 'Placa Padrão', variacao: 'Padrão 100×50cm', diametro: null, altura: 2, largura: 100, comprimento: 50, espessura: 2, medidaResumo: '100×50 cm · Esp. 2 cm', qualidade: 9, localizacao: 'Galpão C1', createdAt: now, withdrawnAt: now, motivo: 'Pedido #101 - Cenografia' }
+          { id:'EPS-0011', productKey:'placa_padrao', tipo:'Placa Padrão', variacao:'Padrão 100×50cm', diametro:null, altura:2, largura:100, comprimento:50, espessura:2, medidaResumo:'100×50 cm · Esp. 2 cm', qualidade:9, localizacao:'Galpão C1', createdAt:now, withdrawnAt:now, motivo:'Pedido #101 - Cenografia' }
         ],
         counter: 12
       };
     }
 
-    let state = getSeedData();
-    let estoqueMode = 'agrupado';
-    let aggType = 'produto';
-    let baixaMode = 'lote';
-    let selectedQuality = 10;
-    let sessionBatches = [];
-    let pendingWithdraw = null;
-    let deferredInstallPrompt = null;
+    let state = getSeedData(), estoqueMode = 'agrupado', aggType = 'produto', baixaMode = 'lote', selectedQuality = 10, sessionBatches = [], pendingWithdraw = null, deferredInstallPrompt = null;
 
     function init() {
       loadState();
@@ -1058,538 +348,222 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          state = getSeedData();
-          saveState();
-          return;
-        }
+        if (!raw) { state = getSeedData(); saveState(); return; }
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.inventory)) {
+        if (parsed && Array.isArray(parsed.inventory)) {
           state.customProducts = Array.isArray(parsed.customProducts) ? parsed.customProducts : [];
           state.inventory = parsed.inventory;
           state.withdrawn = Array.isArray(parsed.withdrawn) ? parsed.withdrawn : [];
           state.counter = typeof parsed.counter === 'number' && parsed.counter > 0 ? parsed.counter : 1;
         }
-      } catch (err) {
-        console.error('Erro ao carregar localStorage:', err);
-      }
+      } catch (e) { state = getSeedData(); }
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        toast('Erro ao salvar no navegador.', 'error');
-      }
-    }
-
-    function clearAllData() {
-      state = { customProducts: [], inventory: [], withdrawn: [], counter: 1 };
-      sessionBatches = [];
-      saveState();
-      renderAll();
-      toast('Todos os dados foram limpos.', 'info');
-    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    function clearAllData() { state = { customProducts:[], inventory:[], withdrawn:[], counter:1 }; sessionBatches=[]; saveState(); renderAll(); toast('Dados limpos.', 'info'); }
 
     function setupPWA() {
-      window.addEventListener('beforeinstallprompt', function (e) {
+      window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
         const btn = document.getElementById('btn-install-pwa');
         if (btn) btn.style.display = 'inline-flex';
       });
-
-      window.addEventListener('appinstalled', function () {
-        deferredInstallPrompt = null;
-        const btn = document.getElementById('btn-install-pwa');
-        if (btn) btn.style.display = 'none';
-        toast('App instalado no Android!');
-      });
-
-      try {
-        const logoUrl = new URL('./logo.jpg', window.location.href).href;
-        const manifest = {
-          name: 'Estoque EPS - Controle de Peças de Isopor',
-          short_name: 'Estoque EPS',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#f4f6f8',
-          theme_color: '#0f4c81',
-          icons: [
-            { src: logoUrl, sizes: '192x192 512x512', type: 'image/jpeg', purpose: 'any maskable' }
-          ]
-        };
-        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(mBlob);
-        document.head.appendChild(link);
-      } catch (err) {
-        console.warn('PWA setup:', err);
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     }
 
     function installPWA() {
-      if (!deferredInstallPrompt) {
-        toast('Use o menu do Chrome (⋮) > "Instalar aplicativo".', 'info');
-        return;
-      }
+      if (!deferredInstallPrompt) return toast('Usa o menu do Chrome (⋮) > Instalar aplicativo.', 'info');
       deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.then(function () {
-        deferredInstallPrompt = null;
-        document.getElementById('btn-install-pwa').style.display = 'none';
-      });
+      deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; document.getElementById('btn-install-pwa').style.display = 'none'; });
     }
 
-    function getAllProducts() {
-      return BUILTIN_PRODUCTS.concat(state.customProducts);
-    }
-
-    function nextId() {
-      const id = 'EPS-' + String(state.counter).padStart(4, '0');
-      state.counter += 1;
-      return id;
-    }
-
-    function esc(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function fmtDate(iso) {
-      if (!iso) return '—';
-      try {
-        return new Date(iso).toLocaleString('pt-BR', {
-          day: '2-digit', month: '2-digit', year: 'numeric',
-          hour: '2-digit', minute: '2-digit'
-        });
-      } catch (e) {
-        return iso;
-      }
-    }
-
+    function getAllProducts() { return BUILTIN_PRODUCTS.concat(state.customProducts); }
+    function nextId() { const id = 'EPS-' + String(state.counter).padStart(4, '0'); state.counter += 1; return id; }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function fmtDate(iso) { if (!iso) return '—'; try { return new Date(iso).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }); } catch (e) { return iso; } }
     function toast(msg, type) {
       const box = document.getElementById('toast-box');
       const div = document.createElement('div');
       div.className = 'toast ' + (type === 'error' ? 'error' : type === 'info' ? 'info' : '');
       div.textContent = msg;
       box.appendChild(div);
-      setTimeout(function () {
-        div.style.opacity = '0';
-        div.style.transition = 'opacity 0.2s';
-        setTimeout(function () { div.remove(); }, 220);
-      }, 2800);
+      setTimeout(() => div.remove(), 2800);
     }
 
     function getProductIconSVG(key) {
-      switch (key) {
-        case 'tarugos':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="18" cy="8" rx="9" ry="4"/><path d="M9 8v20c0 2.2 4 4 9 4s9-1.8 9-4V8"/></svg>';
-        case 'cone':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 5L7 28c0 2.2 4.9 4 11 4s11-1.8 11-4L18 5z"/><ellipse cx="18" cy="28" rx="11" ry="4"/></svg>';
-        case 'bola_macica':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="18" r="11" fill="currentColor" fill-opacity="0.16"/><ellipse cx="18" cy="18" rx="11" ry="4" opacity="0.55"/></svg>';
-        case 'bola_bipartida':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="18" r="11"/><line x1="7" y1="18" x2="29" y2="18" stroke-dasharray="3 2"/></svg>';
-        case 'placa_padrao':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="26" height="13" rx="2"/><path d="M5 24l3 3h23v-13l-3-3"/></svg>';
-        case 'placa_personalizada':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5,15 16,9 31,15 20,21"/><path d="M5 15v5l15 6 11-6v-5"/><path d="M27 7v6M24 10h6" stroke-linecap="round"/></svg>';
-        case 'bloco_isopor':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="18,4 31,11 18,18 5,11"/><path d="M5 11v14l13 7 13-7V11"/><path d="M18 18v14"/></svg>';
-        case 'letra':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 28L16 8h4l7 20" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 21h13" stroke-linecap="round"/></svg>';
-        case 'bolo_quadrado':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="18,6 30,12 18,18 6,12"/><path d="M6 12v12l12 6 12-6V12"/><path d="M18 18v12"/></svg>';
-        case 'hexagonal':
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="18,5 29,11.5 29,24.5 18,31 7,24.5 7,11.5"/></svg>';
-        default:
-          return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="7" width="22" height="22" rx="5"/><path d="M13 18h10M18 13v10" stroke-linecap="round"/></svg>';
-      }
+      if (key === 'bloco_isopor') return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="18,4 31,11 18,18 5,11"/><path d="M5 11v14l13 7 13-7V11"/><path d="M18 18v14"/></svg>';
+      return '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="7" width="22" height="22" rx="5"/><path d="M13 18h10M18 13v10"/></svg>';
     }
 
     function switchTab(tab) {
-      ['entrada', 'estoque', 'tecnica'].forEach(function (t) {
+      ['entrada','estoque','tecnica'].forEach((t) => {
         document.getElementById('view-' + t).classList.toggle('active', t === tab);
         document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
       });
-      if (tab === 'estoque') {
-        populateEstoqueFilters();
-        renderEstoque();
-      } else if (tab === 'tecnica') {
-        renderTecnica();
-        renderHistorico();
-      }
+      if (tab === 'estoque') { populateEstoqueFilters(); renderEstoque(); }
+      if (tab === 'tecnica') { renderTecnica(); renderHistorico(); }
     }
 
     function renderAll() {
-      const total = state.inventory.length;
-      document.getElementById('badge-total-estoque').textContent = total;
-      document.getElementById('header-count-entrada').textContent = total;
-      renderProductGrid();
-      renderRecentList();
-      populateEstoqueFilters();
-      renderEstoque();
-      renderTecnica();
-      renderHistorico();
+      document.getElementById('badge-total-estoque').textContent = state.inventory.length;
+      document.getElementById('header-count-entrada').textContent = state.inventory.length;
+      renderProductGrid(); renderRecentList(); populateEstoqueFilters(); renderEstoque(); renderTecnica(); renderHistorico();
     }
 
     function renderProductGrid() {
       const grid = document.getElementById('product-grid');
-      const products = getAllProducts();
       const counts = {};
-      state.inventory.forEach(function (item) {
-        counts[item.productKey] = (counts[item.productKey] || 0) + 1;
-      });
-
-      let html = products.map(function (p) {
+      state.inventory.forEach((i) => { counts[i.productKey] = (counts[i.productKey] || 0) + 1; });
+      grid.innerHTML = getAllProducts().map((p) => {
         const qty = counts[p.key] || 0;
-        return (
-          '<button type="button" class="product-square" onclick="openEntryModal(\'' + esc(p.key) + '\')">' +
-            '<div class="sq-top">' +
-              '<span class="sq-tag">+ Lançar</span>' +
-              '<span class="sq-count ' + (qty > 0 ? 'has-items' : '') + '">' + qty + '</span>' +
-            '</div>' +
-            '<div class="sq-icon">' + getProductIconSVG(p.key) + '</div>' +
-            '<div>' +
-              '<div class="sq-name">' + esc(p.name) + '</div>' +
-              '<div class="sq-hint">' + esc(p.hint || '') + '</div>' +
-            '</div>' +
-          '</button>'
-        );
-      }).join('');
-
-      html += (
-        '<button type="button" class="product-square add-new" onclick="openNewTypeModal()">' +
-          '<div style="width:42px; height:42px; border-radius:11px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800;">+</div>' +
-          '<div style="font-size:0.84rem; font-weight:800;">Novo Tipo</div>' +
-        '</button>'
-      );
-
-      grid.innerHTML = html;
+        return `<button type="button" class="product-square" onclick="openEntryModal('${esc(p.key)}')"><div class="sq-top"><span class="sq-tag">+ Lançar</span><span class="sq-count ${qty>0?'has-items':''}">${qty}</span></div><div class="sq-icon">${getProductIconSVG(p.key)}</div><div><div class="sq-name">${esc(p.name)}</div><div class="sq-hint">${esc(p.hint||'')}</div></div></button>`;
+      }).join('') + `<button type="button" class="product-square add-new" onclick="openNewTypeModal()"><div style="font-size:1.5rem;font-weight:800;">+</div><div style="font-size:0.84rem;font-weight:800;">Novo Tipo</div></button>`;
     }
 
     function buildQualityButtons() {
-      const container = document.getElementById('entry-quality-grid');
       let html = '';
-      for (let i = 0; i <= 10; i++) {
-        html += '<button type="button" class="q-btn ' + (i === 10 ? 'active' : '') + '" data-q="' + i + '" onclick="setQuality(' + i + ')">' + i + '</button>';
-      }
-      container.innerHTML = html;
+      for (let i = 0; i <= 10; i++) html += `<button type="button" class="q-btn ${i===10?'active':''}" data-q="${i}" onclick="setQuality(${i})">${i}</button>`;
+      document.getElementById('entry-quality-grid').innerHTML = html;
     }
 
     function setQuality(q) {
       selectedQuality = Number(q);
-      document.querySelectorAll('#entry-quality-grid .q-btn').forEach(function (btn) {
-        btn.classList.toggle('active', Number(btn.dataset.q) === selectedQuality);
-      });
+      document.querySelectorAll('#entry-quality-grid .q-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.q) === selectedQuality));
       const badge = document.getElementById('entry-q-badge');
       badge.textContent = selectedQuality + ' / 10';
       badge.className = 'q-pill ' + (selectedQuality >= 8 ? 'q-high' : selectedQuality >= 5 ? 'q-mid' : 'q-low');
     }
 
-    function changeQty(delta) {
-      const input = document.getElementById('entry-qty');
-      const cur = parseInt(input.value, 10) || 1;
-      input.value = Math.min(500, Math.max(1, cur + delta));
-    }
+    function changeQty(delta) { const el = document.getElementById('entry-qty'); el.value = Math.min(500, Math.max(1, (parseInt(el.value,10)||1) + delta)); }
+    function setQuickVal(id, v) { const el = document.getElementById(id); if (el) el.value = v; }
 
-    function setQuickVal(inputId, val) {
-      const el = document.getElementById(inputId);
-      if (el) el.value = val;
-    }
-
-    function openEntryModal(productKey) {
-      const prod = getAllProducts().find(function (p) { return p.key === productKey; });
+    function openEntryModal(key) {
+      const prod = getAllProducts().find((p) => p.key === key);
       if (!prod) return;
-
       document.getElementById('entry-product-key').value = prod.key;
       document.getElementById('modal-entry-title').textContent = prod.name;
       document.getElementById('modal-entry-icon').innerHTML = getProductIconSVG(prod.key);
       document.getElementById('entry-fixed-banner').style.display = prod.mode === 'placa_padrao' ? 'block' : 'none';
-
       const dimBox = document.getElementById('entry-dimensions-fields');
-      if (prod.mode === 'bola_macica') {
-        dimBox.innerHTML =
-          '<div class="form-group">' +
-            '<label class="form-label" for="dim-diametro">Diâmetro (cm) *</label>' +
-            '<input type="number" id="dim-diametro" class="form-control" step="any" min="0.1" required placeholder="Escolha abaixo ou digite..." />' +
-            '<div class="chip-row">' +
-              BOLA_MACICA_SIZES.map(function (v) { return '<button type="button" class="chip-btn" onclick="setQuickVal(\'dim-diametro\', ' + v + ')">' + v + ' cm</button>'; }).join('') +
-            '</div>' +
-          '</div>';
-      } else if (prod.mode === 'bola_bipartida') {
-        dimBox.innerHTML =
-          '<div class="form-group">' +
-            '<label class="form-label" for="dim-diametro">Diâmetro (cm) *</label>' +
-            '<input type="number" id="dim-diametro" class="form-control" step="any" min="0.1" required placeholder="Escolha abaixo ou digite..." />' +
-            '<div class="chip-row">' +
-              BOLA_BIPARTIDA_SIZES.map(function (v) { return '<button type="button" class="chip-btn" onclick="setQuickVal(\'dim-diametro\', ' + v + ')">' + v + ' cm</button>'; }).join('') +
-            '</div>' +
-          '</div>';
-      } else if (prod.mode === 'only_diam') {
-        dimBox.innerHTML =
-          '<div class="form-group"><label class="form-label" for="dim-diametro">Diâmetro (cm) *</label><input type="number" id="dim-diametro" class="form-control" step="any" min="0.1" required placeholder="Ex.: 15, 20, 30..." /></div>';
+      if (prod.mode === 'larg_comp_esp') {
+        dimBox.innerHTML = `<div class="grid-3"><div class="form-group"><label class="form-label" for="dim-largura">Largura (cm) *</label><input type="number" id="dim-largura" class="form-control" step="any" min="0.1" required /></div><div class="form-group"><label class="form-label" for="dim-comprimento">Comprimento (cm) *</label><input type="number" id="dim-comprimento" class="form-control" step="any" min="0.1" required /></div><div class="form-group"><label class="form-label" for="dim-espessura">Espessura / Alt. (cm) *</label><input type="number" id="dim-espessura" class="form-control" step="any" min="0.1" required /></div></div>`;
       } else if (prod.mode === 'placa_padrao') {
-        dimBox.innerHTML =
-          '<div class="form-group">' +
-            '<label class="form-label" for="dim-espessura">Espessura (cm) *</label>' +
-            '<input type="number" id="dim-espessura" class="form-control" step="any" min="0.1" required placeholder="Escolha abaixo ou digite..." />' +
-            '<div class="chip-row">' +
-              PLACA_PADRAO_SIZES.map(function (v) { return '<button type="button" class="chip-btn" onclick="setQuickVal(\'dim-espessura\', ' + v + ')">' + v + ' cm</button>'; }).join('') +
-            '</div>' +
-          '</div>';
-      } else if (prod.mode === 'larg_comp_esp') {
-        dimBox.innerHTML =
-          '<div class="grid-3">' +
-            '<div class="form-group"><label class="form-label" for="dim-largura">Largura (cm) *</label><input type="number" id="dim-largura" class="form-control" step="any" min="0.1" required placeholder="Ex.: 100" /></div>' +
-            '<div class="form-group"><label class="form-label" for="dim-comprimento">Comprimento (cm) *</label><input type="number" id="dim-comprimento" class="form-control" step="any" min="0.1" required placeholder="Ex.: 50" /></div>' +
-            '<div class="form-group"><label class="form-label" for="dim-espessura">Espessura / Alt. (cm) *</label><input type="number" id="dim-espessura" class="form-control" step="any" min="0.1" required placeholder="Ex.: 50" /></div>' +
-          '</div>';
-      } else if (prod.mode === 'letra') {
-        dimBox.innerHTML =
-          '<div class="grid-2">' +
-            '<div class="form-group"><label class="form-label" for="dim-diametro">Tamanho / Ø (cm) *</label><input type="number" id="dim-diametro" class="form-control" step="any" min="0.1" required placeholder="Ex.: 25" /></div>' +
-            '<div class="form-group"><label class="form-label" for="dim-altura">Altura / Esp. (cm) *</label><input type="number" id="dim-altura" class="form-control" step="any" min="0.1" required placeholder="Ex.: 5" /></div>' +
-          '</div>';
-      } else if (prod.mode === 'larg_alt') {
-        dimBox.innerHTML =
-          '<div class="grid-2">' +
-            '<div class="form-group"><label class="form-label" for="dim-largura">Largura / Diâmetro (cm) *</label><input type="number" id="dim-largura" class="form-control" step="any" min="0.1" required placeholder="Ex.: 25" /></div>' +
-            '<div class="form-group"><label class="form-label" for="dim-altura">Altura (cm) *</label><input type="number" id="dim-altura" class="form-control" step="any" min="0.1" required placeholder="Ex.: 10" /></div>' +
-          '</div>';
+        dimBox.innerHTML = `<div class="form-group"><label class="form-label" for="dim-espessura">Espessura (cm) *</label><input type="number" id="dim-espessura" class="form-control" step="any" min="0.1" required /><div class="chip-row">${PLACA_PADRAO_SIZES.map(v=>`<button type="button" class="chip-btn" onclick="setQuickVal('dim-espessura',${v})">${v} cm</button>`).join('')}</div></div>`;
       } else {
-        dimBox.innerHTML =
-          '<div class="grid-2">' +
-            '<div class="form-group"><label class="form-label" for="dim-diametro">Diâmetro (cm) *</label><input type="number" id="dim-diametro" class="form-control" step="any" min="0.1" required placeholder="Ex.: 15" /></div>' +
-            '<div class="form-group"><label class="form-label" for="dim-altura">Altura (cm) *</label><input type="number" id="dim-altura" class="form-control" step="any" min="0.1" required placeholder="Ex.: 30" /></div>' +
-          '</div>';
+        dimBox.innerHTML = `<div class="grid-2"><div class="form-group"><label class="form-label" for="dim-diametro">Diâmetro (cm) *</label><input type="number" id="dim-diametro" class="form-control" step="any" min="0.1" required /></div><div class="form-group"><label class="form-label" for="dim-altura">Altura (cm) *</label><input type="number" id="dim-altura" class="form-control" step="any" min="0.1" required /></div></div>`;
       }
-
-      const locs = Array.from(new Set(state.inventory.map(function (i) { return i.localizacao; }).filter(Boolean))).slice(0, 8);
-      document.getElementById('entry-local-chips').innerHTML = locs.map(function (l) {
-        return '<button type="button" class="chip-btn" onclick="setQuickVal(\'entry-local\', \'' + esc(l).replace(/'/g, "\\'") + '\')">' + esc(l) + '</button>';
-      }).join('');
-
       document.getElementById('entry-qty').value = 1;
       setQuality(10);
       openModal('modal-entry');
-      setTimeout(function () {
-        const first = dimBox.querySelector('input');
-        if (first) first.focus();
-      }, 40);
     }
 
-    function submitEntry(event) {
-      event.preventDefault();
-      const key = document.getElementById('entry-product-key').value;
-      const prod = getAllProducts().find(function (p) { return p.key === key; });
-      if (!prod) return;
-
+    function submitEntry(e) {
+      e.preventDefault();
+      const prod = getAllProducts().find((p) => p.key === document.getElementById('entry-product-key').value);
       const localizacao = document.getElementById('entry-local').value.trim();
       const qty = parseInt(document.getElementById('entry-qty').value, 10) || 1;
-      if (!localizacao || qty < 1) {
-        toast('Informe a localização e uma quantidade válida.', 'error');
-        return;
-      }
-
-      const numVal = function (id) {
-        const el = document.getElementById(id);
-        if (!el || el.value === '') return null;
-        const n = Number(el.value);
-        return isNaN(n) ? null : Number(n.toFixed(2));
-      };
-
-      let diametro = null, altura = null, largura = null, comprimento = null, espessura = null, variacao = '', medidaResumo = '';
-
-      if (prod.mode === 'bola_macica') {
-        diametro = numVal('dim-diametro'); variacao = 'Maciça';
-        if (!diametro || diametro <= 0) return toast('Informe o diâmetro.', 'error');
-        medidaResumo = 'Ø ' + diametro + ' cm';
-      } else if (prod.mode === 'bola_bipartida') {
-        diametro = numVal('dim-diametro'); variacao = 'Bipartida';
-        if (!diametro || diametro <= 0) return toast('Informe o diâmetro.', 'error');
-        medidaResumo = 'Ø ' + diametro + ' cm';
-      } else if (prod.mode === 'only_diam') {
-        diametro = numVal('dim-diametro');
-        if (!diametro || diametro <= 0) return toast('Informe o diâmetro.', 'error');
-        medidaResumo = 'Ø ' + diametro + ' cm';
-      } else if (prod.mode === 'placa_padrao') {
-        largura = 100; comprimento = 50; espessura = numVal('dim-espessura'); altura = espessura; variacao = 'Padrão 100×50cm';
-        if (!espessura || espessura <= 0) return toast('Informe a espessura.', 'error');
-        medidaResumo = '100×50 cm · Esp. ' + espessura + ' cm';
-      } else if (prod.mode === 'larg_comp_esp') {
-        largura = numVal('dim-largura'); comprimento = numVal('dim-comprimento'); espessura = numVal('dim-espessura'); altura = espessura;
-        variacao = prod.key === 'bloco_isopor' ? 'Bloco' : 'Sob Medida';
-        if (!largura || !comprimento || !espessura) return toast('Preencha largura, comprimento e espessura/altura.', 'error');
-        medidaResumo = largura + '×' + comprimento + ' cm · Esp. ' + espessura + ' cm';
-      } else if (prod.mode === 'letra') {
-        diametro = numVal('dim-diametro'); altura = numVal('dim-altura'); espessura = altura;
-        if (!diametro || !altura) return toast('Preencha tamanho/Ø e altura/espessura.', 'error');
-        medidaResumo = 'Tam./Ø ' + diametro + ' cm · Alt./Esp. ' + altura + ' cm';
-      } else if (prod.mode === 'larg_alt') {
-        largura = numVal('dim-largura'); diametro = largura; altura = numVal('dim-altura');
-        if (!largura || !altura) return toast('Preencha largura/diâmetro e altura.', 'error');
-        medidaResumo = 'Larg./Ø ' + largura + ' cm · Alt. ' + altura + ' cm';
-      } else {
-        diametro = numVal('dim-diametro'); altura = numVal('dim-altura');
-        if (!diametro || !altura) return toast('Preencha diâmetro e altura.', 'error');
-        medidaResumo = 'Ø ' + diametro + ' cm · Alt. ' + altura + ' cm';
-      }
-
-      const now = new Date().toISOString();
-      const createdIds = [];
+      const n = (id) => { const el = document.getElementById(id); return el && el.value !== '' ? Number(Number(el.value).toFixed(2)) : null; };
+      let diametro = n('dim-diametro'), altura = n('dim-altura'), largura = n('dim-largura'), comprimento = n('dim-comprimento'), espessura = n('dim-espessura');
+      let medidaResumo = diametro ? `Ø ${diametro} cm · Alt. ${altura||0} cm` : `${largura||100}×${comprimento||50} cm · Esp. ${espessura||altura||0} cm`;
+      const now = new Date().toISOString(), ids = [];
       for (let i = 0; i < qty; i++) {
         const id = nextId();
-        state.inventory.unshift({
-          id, productKey: prod.key, tipo: prod.name, variacao, diametro, altura, largura, comprimento, espessura,
-          medidaResumo, qualidade: selectedQuality, localizacao, createdAt: now
-        });
-        createdIds.push(id);
+        state.inventory.unshift({ id, productKey:prod.key, tipo:prod.name, variacao:prod.key==='bloco_isopor'?'Bloco':'', diametro, altura, largura, comprimento, espessura, medidaResumo, qualidade:selectedQuality, localizacao, createdAt:now });
+        ids.push(id);
       }
-
-      sessionBatches.unshift({ ids: createdIds, tipo: prod.name, medidaResumo, qualidade: selectedQuality, localizacao, qty });
-      saveState();
-      closeModal('modal-entry');
-      renderAll();
-      toast(qty + '× ' + prod.name + ' adicionado(s) em ' + localizacao + '!');
+      sessionBatches.unshift({ ids, tipo:prod.name, medidaResumo, qualidade:selectedQuality, localizacao, qty });
+      saveState(); closeModal('modal-entry'); renderAll(); toast(`${qty}× ${prod.name} adicionado(s).`);
     }
 
     function renderRecentList() {
-      const container = document.getElementById('recent-list');
-      const undoBtn = document.getElementById('btn-undo-entry');
-
-      if (sessionBatches.length === 0) {
-        undoBtn.style.display = 'none';
-        const recent = state.inventory.slice(0, 5);
-        if (recent.length === 0) {
-          container.innerHTML = '<p style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:12px;">Nenhum lançamento registrado ainda.</p>';
-          return;
-        }
-        container.innerHTML = recent.map(function (i) {
-          return (
-            '<div class="recent-row">' +
-              '<div><span class="mono-id">' + esc(i.id) + '</span> <strong style="margin-left:5px;">' + esc(i.tipo) + '</strong> <span style="color:var(--text-muted); margin-left:5px;">' + esc(i.medidaResumo) + '</span></div>' +
-              '<div><span class="q-pill ' + (i.qualidade >= 8 ? 'q-high' : i.qualidade >= 5 ? 'q-mid' : 'q-low') + '">Q: ' + i.qualidade + '</span> <strong style="margin-left:6px;">' + esc(i.localizacao) + '</strong></div>' +
-            '</div>'
-          );
-        }).join('');
-        return;
-      }
-
-      undoBtn.style.display = 'inline-flex';
-      container.innerHTML = sessionBatches.slice(0, 6).map(function (b) {
-        return (
-          '<div class="recent-row" style="background:#ecfdf5; border-color:#a7f3d0;">' +
-            '<div><span style="background:var(--success); color:#fff; padding:2px 7px; border-radius:6px; font-weight:800;">+' + b.qty + ' un.</span> <strong style="margin-left:5px;">' + esc(b.tipo) + '</strong> <span style="color:#065f46; margin-left:5px;">' + esc(b.medidaResumo) + '</span></div>' +
-            '<div><span class="q-pill q-high">Q: ' + b.qualidade + '</span> <strong style="margin-left:6px;">' + esc(b.localizacao) + '</strong></div>' +
-          '</div>'
-        );
-      }).join('');
+      const box = document.getElementById('recent-list');
+      document.getElementById('btn-undo-entry').style.display = sessionBatches.length ? 'inline-flex' : 'none';
+      const rows = sessionBatches.length ? sessionBatches.slice(0,6).map(b => `<div class="recent-row"><strong>+${b.qty}× ${esc(b.tipo)}</strong><span>${esc(b.medidaResumo)}</span><span>${esc(b.localizacao)}</span></div>`) : state.inventory.slice(0,5).map(i => `<div class="recent-row"><span class="mono-id">${esc(i.id)}</span><strong>${esc(i.tipo)}</strong><span>${esc(i.medidaResumo)}</span><span>${esc(i.localizacao)}</span></div>`);
+      box.innerHTML = rows.join('') || '<p style="color:var(--text-muted);font-size:0.8rem;">Sem lançamentos.</p>';
     }
 
-    function undoLastBatch() {
-      if (sessionBatches.length === 0) return;
-      const last = sessionBatches.shift();
-      const idSet = new Set(last.ids);
-      state.inventory = state.inventory.filter(function (i) { return !idSet.has(i.id); });
-      saveState();
-      renderAll();
-      toast('Último lançamento desfeito (' + last.qty + ' peça(s)).', 'info');
-    }
-
-    function openNewTypeModal() {
-      document.getElementById('new-type-name').value = '';
-      openModal('modal-new-type');
-      setTimeout(function () { document.getElementById('new-type-name').focus(); }, 40);
-    }
-
-    function submitNewType(event) {
-      event.preventDefault();
-      const name = document.getElementById('new-type-name').value.trim();
-      const mode = document.getElementById('new-type-mode').value;
-      if (!name) return;
-
-      const key = 'custom_' + name.toLowerCase().replace(/[^a-z0-9]/g, '_') + '_' + Date.now().toString(36);
-      const hintMap = { diam_alt: 'Diâmetro × Altura', only_diam: 'Somente Diâmetro', larg_comp_esp: 'Larg. × Comp. × Esp.' };
-      state.customProducts.push({ key, name, mode, hint: hintMap[mode] || '' });
-      saveState();
-      closeModal('modal-new-type');
-      renderAll();
-      toast('Produto "' + name + '" criado!');
-    }
-
+    function undoLastBatch() { if (!sessionBatches.length) return; const last = sessionBatches.shift(); const s = new Set(last.ids); state.inventory = state.inventory.filter(i => !s.has(i.id)); saveState(); renderAll(); }
+    function openNewTypeModal() { openModal('modal-new-type'); }
+    function submitNewType(e) { e.preventDefault(); const name = document.getElementById('new-type-name').value.trim(); const mode = document.getElementById('new-type-mode').value; if (!name) return; state.customProducts.push({ key:'custom_'+Date.now(), name, mode, hint:'' }); saveState(); closeModal('modal-new-type'); renderAll(); }
     function populateEstoqueFilters() {
-      const tipos = Array.from(new Set(state.inventory.map(function (i) { return i.tipo; }))).sort();
-      const locais = Array.from(new Set(state.inventory.map(function (i) { return i.localizacao; }))).sort();
-
-      const selTipo = document.getElementById('flt-tipo');
-      const prevTipo = selTipo.value;
-      selTipo.innerHTML = '<option value="">Todos os Tipos</option>' + tipos.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('');
-      selTipo.value = prevTipo;
-
-      const selLocal = document.getElementById('flt-local');
-      const prevLocal = selLocal.value;
-      selLocal.innerHTML = '<option value="">Todas Localizações</option>' + locais.map(function (l) { return '<option value="' + esc(l) + '">' + esc(l) + '</option>'; }).join('');
-      selLocal.value = prevLocal;
+      const tipos = [...new Set(state.inventory.map(i => i.tipo))].sort();
+      const locais = [...new Set(state.inventory.map(i => i.localizacao))].sort();
+      document.getElementById('flt-tipo').innerHTML = '<option value="">Todos os Tipos</option>' + tipos.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+      document.getElementById('flt-local').innerHTML = '<option value="">Todas Localizações</option>' + locais.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
     }
-
-    function setEstoqueMode(mode) {
-      estoqueMode = mode;
-      document.getElementById('mode-btn-agrupado').classList.toggle('active', mode === 'agrupado');
-      document.getElementById('mode-btn-individual').classList.toggle('active', mode === 'individual');
-      document.getElementById('agg-controls').style.display = mode === 'agrupado' ? 'flex' : 'none';
-      renderEstoque();
-    }
-
-    function setAggType(type) {
-      aggType = type;
-      document.querySelectorAll('#agg-controls .chip-btn').forEach(function (btn) { btn.classList.toggle('selected', btn.dataset.agg === type); });
-      renderEstoque();
-    }
-
-    function clearEstoqueFilters() {
-      document.getElementById('flt-search').value = '';
-      document.getElementById('flt-tipo').value = '';
-      document.getElementById('flt-local').value = '';
-      renderEstoque();
-    }
-
-    function getFilteredInventory() {
-      const search = document.getElementById('flt-search').value.trim().toLowerCase();
-      const tipo = document.getElementById('flt-tipo').value;
-      const local = document.getElementById('flt-local').value;
-
-      return state.inventory.filter(function (item) {
-        if (tipo && item.tipo !== tipo) return false;
-        if (local && item.localizacao !== local) return false;
-        if (search) {
-          const hay = (item.id + ' ' + item.tipo + ' ' + item.medidaResumo + ' ' + item.localizacao).toLowerCase();
-          if (hay.indexOf(search) === -1) return false;
-        }
-        return true;
-      });
-    }
+    function setEstoqueMode(m) { estoqueMode = m; document.getElementById('mode-btn-agrupado').classList.toggle('active', m==='agrupado'); document.getElementById('mode-btn-individual').classList.toggle('active', m==='individual'); renderEstoque(); }
+    function setAggType(t) { aggType = t; renderEstoque(); }
+    function clearEstoqueFilters() { document.getElementById('flt-search').value=''; document.getElementById('flt-tipo').value=''; document.getElementById('flt-local').value=''; renderEstoque(); }
 
     function renderEstoque() {
       document.getElementById('kpi-total-pecas').textContent = state.inventory.length;
-      document.getElementById('kpi-total-modelos').textContent = new Set(state.inventory.map(function (i) { return i.tipo + '|' + i.medidaResumo; })).size;
-      document.getElementById('kpi-total-locais').textContent = new Set(state.inventory.map(function (i) { return i.localizacao.toLowerCase(); })).size;
-
-      const items = getFilteredInventory();
+      document.getElementById('kpi-total-modelos').textContent = new Set(state.inventory.map(i => i.tipo+'|'+i.medidaResumo)).size;
+      document.getElementById('kpi-total-locais').textContent = new Set(state.inventory.map(i => i.localizacao.toLowerCase())).size;
+      const q = document.getElementById('flt-search').value.trim().toLowerCase();
+      const tipo = document.getElementById('flt-tipo').value, local = document.getElementById('flt-local').value;
+      const items = state.inventory.filter(i => (!tipo||i.tipo===tipo) && (!local||i.localizacao===local) && (!q||(i.id+i.tipo+i.medidaResumo+i.localizacao).toLowerCase().includes(q)));
       document.getElementById('flt-count-label').textContent = items.length;
       const box = document.getElementById('estoque-container');
-
-      if (items.length === 0) {
-        box.innerHTML = '<p style="text-align:center; padding:24px; color:var(--text-muted); font-size:0.84rem;">Nenhuma peça encontrada no estoque.</p>';
-        return;
-      }
-
+      if (!items.length) { box.innerHTML = '<p style="text-align:center;padding:20px;color:var(--text-muted);">Sem peças.</p>'; return; }
       if (estoqueMode === 'agrupado') {
-        const groups = new Map();
-        items.forEach(function (item) {
-          let key = '', title = '', subtitle = '', sortVal = 0;
-          if (aggType === '
+        const map = new Map();
+        items.forEach(i => { const k = i.tipo+'||'+i.medidaResumo; if (!map.has(k)) map.set(k, { title:i.tipo, sub:i.medidaResumo, count:0, locs:new Set() }); const g = map.get(k); g.count++; g.locs.add(i.localizacao); });
+        box.innerHTML = '<div class="group-cards-grid">' + [...map.values()].map(g => `<div class="group-item-card"><div class="group-item-top"><div><strong>${esc(g.title)}</strong><div style="font-size:0.75rem;color:var(--text-muted);">${esc(g.sub)}</div></div><span class="pill-qty">${g.count} peças</span></div><div>${[...g.locs].map(l=>`<span class="loc-badge">${esc(l)}</span>`).join(' ')}</div></div>`).join('') + '</div>';
+      } else {
+        box.innerHTML = '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tipo</th><th>Medidas</th><th>Qual.</th><th>Local</th><th>Entrada</th></tr></thead><tbody>' + items.map(i => `<tr><td><span class="mono-id">${esc(i.id)}</span></td><td>${esc(i.tipo)}</td><td>${esc(i.medidaResumo)}</td><td>${i.qualidade}/10</td><td>${esc(i.localizacao)}</td><td>${fmtDate(i.createdAt)}</td></tr>`).join('') + '</tbody></table></div>';
+      }
+    }
+
+    function setBaixaMode(m) { baixaMode = m; renderTecnica(); }
+    function renderTecnica() {
+      const box = document.getElementById('baixa-container');
+      box.innerHTML = '<div class="table-wrap"><table><thead><tr><th>ID</th><th>Tipo</th><th>Medidas</th><th>Local</th><th>Ação</th></tr></thead><tbody>' + state.inventory.map(i => `<tr><td><span class="mono-id">${esc(i.id)}</span></td><td>${esc(i.tipo)}</td><td>${esc(i.medidaResumo)}</td><td>${esc(i.localizacao)}</td><td><button type="button" class="btn btn-warning btn-sm" onclick="openSingleWithdrawModal('${esc(i.id)}')">Retirar</button></td></tr>`).join('') + '</tbody></table></div>';
+    }
+
+    function openSingleWithdrawModal(id) { pendingWithdraw = { ids:[id] }; document.getElementById('withdraw-info').textContent = 'Peça: ' + id; document.getElementById('withdraw-reason').value = ''; openModal('modal-withdraw'); }
+    function confirmWithdraw(e) {
+      e.preventDefault();
+      const motivo = document.getElementById('withdraw-reason').value.trim();
+      const now = new Date().toISOString();
+      const s = new Set(pendingWithdraw.ids);
+      const keep = [];
+      state.inventory.forEach(i => { if (s.has(i.id)) state.withdrawn.unshift({ ...i, withdrawnAt:now, motivo }); else keep.push(i); });
+      state.inventory = keep; saveState(); closeModal('modal-withdraw'); renderAll();
+    }
+
+    function renderHistorico() {
+      document.getElementById('hist-count').textContent = state.withdrawn.length;
+      document.getElementById('hist-tbody').innerHTML = state.withdrawn.map(r => `<tr><td>${fmtDate(r.withdrawnAt)}</td><td><span class="mono-id">${esc(r.id)}</span></td><td>${esc(r.tipo)}</td><td>${esc(r.medidaResumo)}</td><td>${r.qualidade}/10</td><td>${esc(r.localizacao)}</td><td>${esc(r.motivo||'')}</td><td></td></tr>`).join('');
+    }
+
+    function downloadFile(name, content, type) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = name; a.click(); URL.revokeObjectURL(a.href);
+    }
+
+    function exportVendasCSV() {
+      const d = new Date().toISOString().slice(0,10);
+      const lines = ['ID;Tipo;Variacao;Diametro_cm;Altura_cm;Largura_cm;Comprimento_cm;Qualidade;Localizacao;Quantidade;Status;Data_Atualizacao'];
+      state.inventory.forEach(i => lines.push([i.id,i.tipo,i.variacao||'',i.diametro||'',i.altura||'',i.largura||'',i.comprimento||'',i.qualidade,i.localizacao,1,'Disponivel',(i.createdAt||d).slice(0,10)].join(';')));
+      downloadFile(`estoque-vendas-${d}.csv`, '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;');
+    }
+
+    function exportToExcel() {
+      const d = new Date().toISOString().slice(0,10);
+      const inv = state.inventory.map(i => `<tr><td>${esc(i.id)}</td><td>${esc(i.tipo)}</td><td>${esc(i.medidaResumo)}</td><td>${i.localizacao}</td><td>${fmtDate(i.createdAt)}</td></tr>`).join('');
+      const his = state.withdrawn.map(r => `<tr><td>${esc(r.id)}</td><td>${esc(r.tipo)}</td><td>${esc(r.medidaResumo)}</td><td>${esc(r.motivo||'')}</td><td>${fmtDate(r.withdrawnAt)}</td></tr>`).join('');
+      downloadFile(`estoque-eps-${d}.xls`, `<meta charset="UTF-8"/><h3>ENTRADAS / ESTOQUE</h3><table border="1">${inv}</table><h3>BAIXAS</h3><table border="1">${his}</table>`, 'application/vnd.ms-excel;charset=utf-8;');
+    }
+
+    function exportJSON() { downloadFile(`backup-estoque-eps-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(state, null, 2), 'application/json'); }
+    function importJSON(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (Array.isArray(p.inventory)) { state = p; saveState(); renderAll(); } } catch (err) {} }; r.readAsText(f); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
